@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Surprise for Anthony 🎁</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Dancing+Script:wght@700&family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#DA291C;--dark-red:#9b1e14;--yellow:#FFE500;--gold:#FFD700;--black:#0a0a0a;--white:#fff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:#0a0a0a;font-family:'Oswald',sans-serif;overflow-x:hidden;}
+#glitter-canvas{position:fixed;inset:0;pointer-events:none;z-index:10;}
+
+/* ====== PAGE 1 – GIFT ====== */
+#page1{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#1a0505 0%,#0a0a0a 70%);z-index:5;transition:opacity .8s ease,transform .8s ease;}
+.sf{position:absolute;inset:0;overflow:hidden;}
+.star{position:absolute;background:white;border-radius:50%;animation:twinkle var(--d,3s) ease-in-out infinite;opacity:0;}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:1;transform:scale(1.5)}}
+.cb{position:absolute;inset:0;overflow:hidden;opacity:.08;}
+.chev{position:absolute;color:var(--red);animation:floatChev var(--d,8s) linear infinite;opacity:0;}
+@keyframes floatChev{0%{transform:translateY(110vh) rotate(0);opacity:.6}100%{transform:translateY(-10vh) rotate(360deg);opacity:0}}
+.p1hint{color:rgba(255,255,255,.5);font-size:.85rem;letter-spacing:3px;text-transform:uppercase;margin-bottom:30px;animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
+.gift-wrap{position:relative;cursor:pointer;animation:floatGift 3s ease-in-out infinite;filter:drop-shadow(0 20px 60px rgba(218,41,28,.6));transition:transform .2s;}
+.gift-wrap:hover{transform:scale(1.05);}
+.gift-wrap:active{transform:scale(.95);}
+@keyframes floatGift{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-20px) rotate(1deg)}}
+.gift-glow{position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(218,41,28,.3) 0%,transparent 70%);animation:glowP 2s ease-in-out infinite;}
+@keyframes glowP{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+.tap-lbl{margin-top:28px;color:var(--gold);font-size:1.1rem;letter-spacing:4px;text-transform:uppercase;font-weight:700;animation:tapB 1.5s ease-in-out infinite;}
+@keyframes tapB{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+/* Burst */
+#burst{position:fixed;inset:0;z-index:20;pointer-events:none;display:flex;align-items:center;justify-content:center;opacity:0;}
+.burst-ring{position:absolute;border-radius:50%;border:4px solid var(--red);}
+@keyframes burstExpand{0%{width:0;height:0;opacity:1}100%{width:300vmax;height:300vmax;opacity:0}}
+
+/* ====== SCROLLABLE CONTENT ====== */
+#scrollContent{display:none;flex-direction:column;}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#3a0808 0%,#0a0a0a 60%);position:relative;overflow:hidden;padding:40px 20px 80px;}
+.lbeam{position:absolute;top:-50px;width:3px;height:100vh;background:linear-gradient(180deg,rgba(255,229,0,.5) 0%,transparent 80%);transform-origin:top center;animation:swingB var(--sd,4s) ease-in-out infinite alternate;}
+@keyframes swingB{0%{transform:rotate(var(--sa,-15deg));opacity:.3}100%{transform:rotate(var(--sb,15deg));opacity:.7}}
+.rfal{position:absolute;border-radius:2px;animation:fallR var(--fd,4s) linear infinite;opacity:0;}
+@keyframes fallR{0%{transform:translateY(-10vh) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:.4}}
+
+.hero-badge{width:min(80px,20vw);margin-bottom:16px;animation:badgePop .8s cubic-bezier(.34,1.56,.64,1) both;filter:drop-shadow(0 0 20px rgba(218,41,28,.8));}
+@keyframes badgePop{0%{transform:scale(0) rotate(-180deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.happy-lbl{font-family:'Dancing Script',cursive;font-size:clamp(3rem,11vw,7rem);background:linear-gradient(135deg,#FFD700,#FFE500,#FFA500,#FFD700);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 30px rgba(255,215,0,.5));animation:slideD .8s cubic-bezier(.34,1.56,.64,1) .2s both;}
+.bday-lbl{font-family:'Playfair Display',serif;font-size:clamp(2rem,7vw,4.5rem);font-weight:900;color:white;letter-spacing:4px;text-transform:uppercase;text-shadow:0 0 40px rgba(255,255,255,.3);animation:slideD .8s cubic-bezier(.34,1.56,.64,1) .4s both;}
+.name-lbl{font-family:'Oswald',sans-serif;font-size:clamp(3.5rem,14vw,9rem);font-weight:700;color:var(--red);letter-spacing:6px;text-transform:uppercase;line-height:1;text-shadow:0 0 60px rgba(218,41,28,.9),0 4px 20px rgba(0,0,0,.8);animation:slideU .8s cubic-bezier(.34,1.56,.64,1) .6s both;position:relative;}
+.name-lbl::after{content:'ANTHONY';position:absolute;inset:0;background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.5) 50%,transparent 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 2.5s linear 2s infinite;}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes slideD{0%{opacity:0;transform:translateY(-50px) scale(.8)}100%{opacity:1;transform:none}}
+@keyframes slideU{0%{opacity:0;transform:translateY(50px) scale(.8)}100%{opacity:1;transform:none}}
+.hdiv{width:min(280px,60vw);height:3px;background:linear-gradient(90deg,transparent,var(--red),var(--yellow),var(--red),transparent);margin:10px 0;animation:expandL .8s ease .8s both;}
+@keyframes expandL{0%{width:0;opacity:0}100%{width:min(280px,60vw);opacity:1}}
+.slogan{font-size:clamp(.8rem,2.5vw,1.1rem);color:var(--yellow);letter-spacing:5px;text-transform:uppercase;animation:fiu .7s ease 1s both;}
+.emrow{margin-top:12px;font-size:clamp(1.8rem,5vw,2.5rem);letter-spacing:8px;animation:fiu .7s ease 1.2s both;}
+@keyframes fiu{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
+.scroll-hint{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;animation:fiu 1s ease 2s both;color:rgba(255,255,255,.7);cursor:pointer;}
+.scroll-hint span{font-size:.75rem;letter-spacing:3px;text-transform:uppercase;}
+.sarrow{width:28px;height:28px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);animation:bArr 1.5s ease-in-out infinite;}
+@keyframes bArr{0%,100%{transform:rotate(45deg) translateY(0)}50%{transform:rotate(45deg) translateY(8px)}}
+
+/* SURPRISE SECTION */
+#surp{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 50%,#1a0a00 0%,#0a0a0a 70%);padding:60px 20px;position:relative;overflow:hidden;}
+.orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(255,215,0,.15),transparent);animation:floatOrb var(--od,8s) ease-in-out infinite alternate;}
+@keyframes floatOrb{0%{transform:translate(0,0) scale(1)}100%{transform:translate(var(--ox,20px),var(--oy,-30px)) scale(1.1)}}
+.sec-lbl{font-family:'Dancing Script',cursive;font-size:clamp(1.5rem,5vw,2.8rem);color:var(--gold);text-align:center;margin-bottom:10px;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s;}
+.sec-lbl.vis{opacity:1;transform:none;}
+.sec-sub{color:rgba(255,255,255,.5);letter-spacing:3px;font-size:.8rem;text-transform:uppercase;text-align:center;margin-bottom:40px;opacity:0;transition:opacity .8s .2s;}
+.sec-sub.vis{opacity:1;}
+.sbox-wrap{cursor:pointer;position:relative;animation:floatBox 3s ease-in-out infinite;filter:drop-shadow(0 20px 50px rgba(255,165,0,.5));opacity:0;transform:scale(.8);transition:opacity .8s ease .4s,transform .8s cubic-bezier(.34,1.56,.64,1) .4s;}
+.sbox-wrap.vis{opacity:1;transform:scale(1);}
+.sbox-wrap:hover{filter:drop-shadow(0 25px 70px rgba(255,165,0,.8));}
+@keyframes floatBox{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-18px) rotate(.5deg)}}
+.bglow{position:absolute;inset:-40px;border-radius:50%;background:radial-gradient(circle,rgba(255,165,0,.2) 0%,transparent 70%);animation:glowP 2s ease-in-out infinite;}
+.tap-text{margin-top:24px;text-align:center;font-size:1rem;color:var(--gold);letter-spacing:4px;text-transform:uppercase;animation:tapB 1.5s ease-in-out infinite;}
+.qm{position:absolute;font-size:clamp(1rem,3vw,1.8rem);color:rgba(255,215,0,.4);animation:floatQ var(--qd,4s) ease-in-out infinite alternate;}
+@keyframes floatQ{0%{transform:translate(0,0) rotate(-10deg);opacity:.3}100%{transform:translate(var(--qx,10px),var(--qy,-15px)) rotate(10deg);opacity:.8}}
+
+/* TICKER */
+#ticker{position:fixed;bottom:0;left:0;right:0;background:var(--red);color:var(--yellow);font-family:'Oswald',sans-serif;font-size:.85rem;letter-spacing:3px;padding:7px 0;overflow:hidden;z-index:200;opacity:0;transition:opacity .5s;}
+.ti{display:flex;white-space:nowrap;animation:tickS 20s linear infinite;}
+.ti span{padding:0 40px;}
+@keyframes tickS{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<canvas id="glitter-canvas"></canvas>
+
+<!-- PAGE 1 GIFT -->
+<div id="page1">
+  <div class="sf" id="sf"></div>
+  <div class="cb" id="cb"></div>
+  <div class="p1hint">✦ You have a surprise ✦</div>
+  <div class="gift-wrap" id="giftBox" onclick="openGift()">
+    <div class="gift-glow"></div>
+    <svg width="min(300px,75vw)" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="150" cy="280" rx="80" ry="12" fill="rgba(0,0,0,0.4)"/>
+      <rect x="40" y="155" width="220" height="120" rx="6" fill="#DA291C"/>
+      <rect x="28" y="125" width="244" height="45" rx="8" fill="#9b1e14"/>
+      <rect x="135" y="155" width="30" height="120" fill="#FFE500" opacity=".9"/>
+      <rect x="40" y="167" width="220" height="18" fill="#FFE500" opacity=".9"/>
+      <rect x="135" y="125" width="30" height="45" fill="#FFD700"/>
+      <rect x="28" y="135" width="244" height="16" fill="#FFD700"/>
+      <ellipse cx="118" cy="108" rx="42" ry="28" fill="#FFE500" transform="rotate(-30 118 108)"/>
+      <ellipse cx="118" cy="108" rx="28" ry="16" fill="#FFD700" transform="rotate(-30 118 108)"/>
+      <ellipse cx="182" cy="108" rx="42" ry="28" fill="#FFE500" transform="rotate(30 182 108)"/>
+      <ellipse cx="182" cy="108" rx="28" ry="16" fill="#FFD700" transform="rotate(30 182 108)"/>
+      <ellipse cx="150" cy="122" rx="22" ry="18" fill="#FF6B00"/>
+      <ellipse cx="150" cy="122" rx="14" ry="11" fill="#FFE500"/>
+      <circle cx="150" cy="122" r="6" fill="#FFD700"/>
+      <text x="150" y="225" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="28" fill="rgba(255,255,255,0.35)" letter-spacing="4">MUFC</text>
+      <circle cx="80" cy="140" r="3" fill="#FFD700"><animate attributeName="opacity" values="0;1;0" dur="1.2s" repeatCount="indefinite"/></circle>
+      <circle cx="220" cy="130" r="2.5" fill="#FFE500"><animate attributeName="opacity" values="0;1;0" dur=".9s" begin=".3s" repeatCount="indefinite"/></circle>
+      <circle cx="240" cy="210" r="3" fill="#FFD700"><animate attributeName="opacity" values="0;1;0" dur="1.1s" begin=".2s" repeatCount="indefinite"/></circle>
+    </svg>
+  </div>
+  <div class="tap-lbl">👇 Tap to Open 👇</div>
+</div>
+
+<div id="burst">
+  <div class="burst-ring" id="ring1"></div>
+  <div class="burst-ring" id="ring2"></div>
+  <div class="burst-ring" id="ring3"></div>
+</div>
+
+<!-- SCROLLABLE CONTENT -->
+<div id="scrollContent">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="sf" id="hsf"></div>
+    <div id="hbeams"></div>
+    <div id="hrib"></div>
+    <svg class="hero-badge" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="bg2" cx="50%" cy="40%" r="60%"><stop offset="0%" stop-color="#ff4444"/><stop offset="100%" stop-color="#8b0000"/></radialGradient></defs>
+      <path d="M50 5 L90 20 L90 65 Q90 95 50 115 Q10 95 10 65 L10 20 Z" fill="url(#bg2)" stroke="#FFD700" stroke-width="2.5"/>
+      <path d="M50 12 L83 25 L83 63 Q83 88 50 106 Q17 88 17 63 L17 25 Z" fill="none" stroke="rgba(255,215,0,0.4)" stroke-width="1"/>
+      <text x="50" y="55" text-anchor="middle" font-size="26" fill="#FFD700">👹</text>
+      <text x="50" y="80" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="9" fill="#FFD700" letter-spacing="2">MAN UTD</text>
+      <text x="30" y="34" font-size="8" fill="#FFD700">★</text>
+      <text x="65" y="34" font-size="8" fill="#FFD700">★</text>
+    </svg>
+    <div class="happy-lbl">Happy</div>
+    <div class="bday-lbl">Birthday</div>
+    <div class="hdiv"></div>
+    <div class="name-lbl">ANTHONY</div>
+    <div class="hdiv"></div>
+    <div class="slogan">⚽ Glory Glory Man United ⚽</div>
+    <div class="emrow">🎉🔴🎂🏆🔴🎉</div>
+    <div class="scroll-hint" onclick="document.getElementById('surp').scrollIntoView({behavior:'smooth'})">
+      <span>✨ Scroll for another surprise ✨</span>
+      <div class="sarrow"></div>
+    </div>
+  </section>
+
+  <!-- SURPRISE BOX -->
+  <section id="surp">
+    <div id="orbsEl"></div>
+    <div class="sec-lbl" id="secLbl">🎁 There's More...</div>
+    <div class="sec-sub" id="secSub">Another surprise awaits you</div>
+    <div class="sbox-wrap" id="sbox" onclick="goStory()">
+      <div class="bglow"></div>
+      <div class="qm" style="top:-30px;left:-40px;--qd:3s;--qx:15px;--qy:-20px">?</div>
+      <div class="qm" style="top:10px;right:-50px;--qd:4s;--qx:-10px;--qy:-25px">?</div>
+      <div class="qm" style="bottom:-20px;left:-35px;--qd:3.5s;--qx:20px;--qy:10px">?</div>
+      <div class="qm" style="bottom:20px;right:-45px;--qd:2.5s;--qx:-15px;--qy:15px">?</div>
+      <svg viewBox="0 0 280 280" width="min(260px,70vw)" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="140" cy="265" rx="75" ry="11" fill="rgba(0,0,0,0.4)"/>
+        <rect x="30" y="145" width="220" height="115" rx="8" fill="#1a0a00"/>
+        <rect x="30" y="145" width="220" height="115" rx="8" stroke="#FFD700" stroke-width="2" fill="none"/>
+        <rect x="18" y="115" width="244" height="44" rx="8" fill="#0d0600"/>
+        <rect x="18" y="115" width="244" height="44" rx="8" stroke="#FFA500" stroke-width="2" fill="none"/>
+        <rect x="128" y="115" width="24" height="145" fill="rgba(255,215,0,0.6)"/>
+        <rect x="30" y="127" width="220" height="16" fill="rgba(255,215,0,0.6)"/>
+        <text x="140" y="210" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="52" fill="rgba(255,165,0,0.6)">?</text>
+        <ellipse cx="112" cy="100" rx="38" ry="25" fill="#FFD700" transform="rotate(-25 112 100)"/>
+        <ellipse cx="112" cy="100" rx="24" ry="14" fill="#FFA500" transform="rotate(-25 112 100)"/>
+        <ellipse cx="168" cy="100" rx="38" ry="25" fill="#FFD700" transform="rotate(25 168 100)"/>
+        <ellipse cx="168" cy="100" rx="24" ry="14" fill="#FFA500" transform="rotate(25 168 100)"/>
+        <ellipse cx="140" cy="112" rx="20" ry="16" fill="#FF8C00"/>
+        <ellipse cx="140" cy="112" rx="12" ry="10" fill="#FFD700"/>
+        <circle cx="140" cy="112" r="5" fill="#FFA500"/>
+        <circle cx="60" cy="130" r="3" fill="#FFD700"><animate attributeName="opacity" values="0;1;0" dur="1.1s" repeatCount="indefinite"/></circle>
+        <circle cx="220" cy="125" r="2.5" fill="#FFA500"><animate attributeName="opacity" values="0;1;0" dur=".9s" begin=".3s" repeatCount="indefinite"/></circle>
+        <circle cx="230" cy="200" r="3" fill="#FFD700"><animate attributeName="opacity" values="0;1;0" dur="1s" begin=".2s" repeatCount="indefinite"/></circle>
+      </svg>
+      <div class="tap-text">✨ Tap to reveal your story ✨</div>
+    </div>
+  </section>
+
+</div>
+
+<div id="ticker">
+  <div class="ti">
+    <span>🔴 HAPPY BIRTHDAY ANTHONY 🏆 GLORY GLORY MAN UNITED ⚽ TURNING 20 TODAY 🎂 MUFC FOR LIFE 🔴 HAPPY BIRTHDAY ANTHONY 🏆 GLORY GLORY MAN UNITED ⚽ TURNING 20 TODAY 🎂 MUFC FOR LIFE</span>
+    <span>🔴 HAPPY BIRTHDAY ANTHONY 🏆 GLORY GLORY MAN UNITED ⚽ TURNING 20 TODAY 🎂 MUFC FOR LIFE 🔴 HAPPY BIRTHDAY ANTHONY 🏆 GLORY GLORY MAN UNITED ⚽ TURNING 20 TODAY 🎂 MUFC FOR LIFE</span>
+  </div>
+</div>
+
+<script>
+// GLITTER
+const cv=document.getElementById('glitter-canvas'),cx2=cv.getContext('2d');
+function rsz(){cv.width=innerWidth;cv.height=innerHeight;}rsz();
+window.addEventListener('resize',rsz);
+let pts=[],glitOn=false;
+const GC=['#FFD700','#FF0000','#FFE500','#fff','#FF6B00','#DA291C','#ff9999','#ffffa0'];
+function spG(x,y,n=8){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=Math.random()*5+2;pts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,alpha:1,sz:Math.random()*5+2,col:GC[Math.floor(Math.random()*GC.length)],rot:Math.random()*Math.PI*2,rs:(Math.random()-.5)*.3,sh:Math.random()>.5?'s':'r',g:.12});}}
+function dStar(cx,cy,r,rot){cx2.save();cx2.translate(cx,cy);cx2.rotate(rot);cx2.beginPath();for(let i=0;i<5;i++){const a=(i*4*Math.PI)/5-Math.PI/2,ai=((i*2+1)*2*Math.PI)/10-Math.PI/2;i===0?cx2.moveTo(r*Math.cos(a),r*Math.sin(a)):cx2.lineTo(r*Math.cos(a),r*Math.sin(a));cx2.lineTo((r/2)*Math.cos(ai),(r/2)*Math.sin(ai));}cx2.closePath();cx2.fill();cx2.restore();}
+function animP(){cx2.clearRect(0,0,cv.width,cv.height);pts=pts.filter(p=>p.alpha>.02);for(const p of pts){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.vx*=.99;p.alpha-=.015;p.rot+=p.rs;cx2.save();cx2.globalAlpha=p.alpha;cx2.fillStyle=p.col;cx2.shadowColor=p.col;cx2.shadowBlur=6;if(p.sh==='s')dStar(p.x,p.y,p.sz,p.rot);else{cx2.save();cx2.translate(p.x,p.y);cx2.rotate(p.rot);cx2.fillRect(-p.sz/2,-p.sz/4,p.sz,p.sz/2);cx2.restore();}cx2.restore();}requestAnimationFrame(animP);}animP();
+function spCont(){if(!glitOn)return;spG(Math.random()*cv.width,-10,4);setTimeout(spCont,60);}
+
+// PAGE 1 STARS & CHEVRONS
+const sfEl=document.getElementById('sf');
+for(let i=0;i<80;i++){const s=document.createElement('div');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${1.5+Math.random()*3}s;animation-delay:${Math.random()*3}s;width:${1+Math.random()*3}px;height:${1+Math.random()*3}px;`;sfEl.appendChild(s);}
+const cbEl=document.getElementById('cb');
+['⚽','🔴','★'].forEach(sym=>{for(let j=0;j<4;j++){const c=document.createElement('div');c.className='chev';c.textContent=sym;c.style.cssText=`left:${Math.random()*90}%;--d:${6+Math.random()*8}s;animation-delay:${-Math.random()*8}s;font-size:${40+Math.random()*60}px;`;cbEl.appendChild(c);}});
+
+// AMBIENT GLITTER GIFT
+const gb=document.getElementById('giftBox');
+function ambG(){if(!document.getElementById('page1').offsetParent&&document.getElementById('page1').style.display==='none')return;const r=gb.getBoundingClientRect();spG(r.left+r.width/2+(Math.random()-.5)*r.width,r.top+r.height/2+(Math.random()-.5)*r.height,2);setTimeout(ambG,200);}
+setTimeout(ambG,1000);
+gb.addEventListener('mousemove',e=>spG(e.clientX,e.clientY,3));
+
+// OPEN GIFT
+function openGift(){
+  const r=gb.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<6;i++)setTimeout(()=>spG(cx,cy,30),i*80);
+  gb.style.animation='none';gb.style.transform='scale(1.2)';
+  setTimeout(()=>{
+    const burst=document.getElementById('burst');burst.style.opacity='1';
+    ['ring1','ring2','ring3'].forEach((id,i)=>{
+      const ring=document.getElementById(id);
+      ring.style.cssText='animation:none;width:0;height:0;';
+      ring.style.borderColor=i===1?'#FFD700':'#DA291C';ring.style.borderWidth=`${4-i}px`;
+      setTimeout(()=>ring.style.animation=`burstExpand ${.8+i*.2}s ease-out forwards`,i*100);
+    });
+    setTimeout(()=>{
+      const p1=document.getElementById('page1');p1.style.opacity='0';p1.style.transform='scale(1.5)';p1.style.pointerEvents='none';
+      setTimeout(()=>{p1.style.display='none';},900);
+      const sc=document.getElementById('scrollContent');sc.style.display='flex';sc.style.flexDirection='column';
+      document.getElementById('ticker').style.opacity='1';
+      burst.style.opacity='0';
+      buildHeroBg();
+      glitOn=true;spCont();
+    },500);
+  },200);
+}
+gb.addEventListener('touchstart',e=>{e.preventDefault();openGift();},{passive:false});
+
+// BUILD HERO BG
+function buildHeroBg(){
+  const hs=document.getElementById('hsf');
+  for(let i=0;i<80;i++){const s=document.createElement('div');s.className='star';s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${1.5+Math.random()*3}s;animation-delay:${Math.random()*3}s;width:${1+Math.random()*3}px;height:${1+Math.random()*3}px;`;hs.appendChild(s);}
+  const hb=document.getElementById('hbeams');
+  [10,25,40,55,70,85].forEach((p,i)=>{const b=document.createElement('div');b.className='lbeam';const il=i%2===0;b.style.cssText=`left:${p}%;--sd:${3+Math.random()*3}s;--sa:${il?-15:5}deg;--sb:${il?5:25}deg;animation-delay:${i*.5}s;`;hb.appendChild(b);});
+  const hr=document.getElementById('hrib');
+  ['#DA291C','#FFE500','#fff','#FFD700','#ff6666'].forEach(col=>{for(let i=0;i<8;i++){const r=document.createElement('div');r.className='rfal';r.style.cssText=`left:${Math.random()*100}%;background:${col};--fd:${3+Math.random()*5}s;animation-delay:${Math.random()*6}s;width:${4+Math.random()*8}px;height:${20+Math.random()*30}px;`;hr.appendChild(r);}});
+  const ob=document.getElementById('orbsEl');
+  for(let i=0;i<6;i++){const o=document.createElement('div');o.className='orb';o.style.cssText=`width:${100+Math.random()*200}px;height:${100+Math.random()*200}px;left:${Math.random()*90}%;top:${Math.random()*90}%;--od:${6+Math.random()*6}s;--ox:${(Math.random()-.5)*40}px;--oy:${(Math.random()-.5)*40}px;animation-delay:${Math.random()*4}s;`;ob.appendChild(o);}
+  // Start scroll observer
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){document.getElementById('secLbl').classList.add('vis');document.getElementById('secSub').classList.add('vis');document.getElementById('sbox').classList.add('vis');}});},{threshold:.3});
+  obs.observe(document.getElementById('surp'));
+}
+
+// GO TO STORY
+function goStory(){
+  for(let i=0;i<5;i++)setTimeout(()=>spG(innerWidth/2,innerHeight/2,25),i*80);
+  setTimeout(()=>window.location.href='story.html',600);
+}
+document.getElementById('sbox').addEventListener('mousemove',e=>spG(e.clientX,e.clientY,4));
+document.getElementById('sbox').addEventListener('touchstart',e=>{e.preventDefault();goStory();},{passive:false});
+
+// Ambient glitter after open
+setInterval(()=>{if(glitOn)spG(Math.random()*innerWidth,Math.random()*innerHeight*.5,3);},250);
+</script>
+</body>
+</html>

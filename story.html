@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Story of Anthony 📖</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Dancing+Script:wght@700&family=Oswald:wght@700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#DA291C; --gold:#FFD700; --yellow:#FFE500; --white:#fff; --black:#0a0a0a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{height:100%;overflow:hidden;font-family:'Lora',serif;}
+body{background:#0a0a0a;cursor:default;}
+
+/* ===== SLIDE CONTAINER ===== */
+#slider{
+  width:100vw; height:100vh;
+  position:relative; overflow:hidden;
+}
+
+.slide{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:20px;
+  opacity:0; pointer-events:none;
+  transition:opacity .0s;
+  overflow:hidden;
+}
+.slide.active{ opacity:1; pointer-events:auto; }
+
+/* ===== SLIDE NAVIGATION ===== */
+#nav{
+  position:fixed; bottom:70px; left:50%; transform:translateX(-50%);
+  display:flex; align-items:center; gap:20px; z-index:500;
+}
+.nav-btn{
+  background:rgba(255,255,255,.1); border:2px solid rgba(255,255,255,.3);
+  color:white; font-family:'Oswald',sans-serif; font-size:.8rem; letter-spacing:2px;
+  padding:10px 24px; border-radius:30px; cursor:pointer;
+  backdrop-filter:blur(8px); transition:all .3s ease;
+}
+.nav-btn:hover{ background:rgba(255,255,255,.2); border-color:white; }
+.nav-btn.gold{ background:rgba(255,215,0,.2); border-color:var(--gold); color:var(--gold); }
+.nav-btn.gold:hover{ background:rgba(255,215,0,.35); }
+
+.dots{display:flex;gap:10px;align-items:center;}
+.dot{
+  width:10px;height:10px;border-radius:50%;
+  background:rgba(255,255,255,.3); cursor:pointer;
+  transition:all .3s ease;
+}
+.dot.active{background:var(--gold);transform:scale(1.4);}
+
+/* Slide counter */
+#counter{
+  position:fixed;top:20px;right:20px;z-index:500;
+  font-family:'Oswald',sans-serif;font-size:.8rem;letter-spacing:2px;
+  color:rgba(255,255,255,.5);
+}
+
+/* Back btn */
+#backBtn{
+  position:fixed;top:20px;left:20px;z-index:500;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:white;font-family:'Oswald',sans-serif;font-size:.75rem;letter-spacing:2px;
+  padding:8px 16px;border-radius:20px;cursor:pointer;backdrop-filter:blur(8px);
+  text-decoration:none;transition:all .3s;
+}
+#backBtn:hover{background:rgba(255,255,255,.2);}
+
+/* ===== SLIDE 1 – BIRTH / VILLAGE ===== */
+#s1{
+  background: linear-gradient(160deg, #001a33 0%, #0a3020 50%, #001a33 100%);
+}
+.s1-sea{
+  position:absolute;bottom:0;left:0;right:0;height:35%;
+  background:linear-gradient(180deg,rgba(0,80,150,.4) 0%,rgba(0,40,100,.8) 100%);
+  overflow:hidden;
+}
+.wave{
+  position:absolute;width:200%;height:60px;
+  background:rgba(0,120,200,.3);border-radius:50%;
+  animation:waveMove var(--ws,8s) linear infinite;
+  top:var(--wt,10px);
+}
+@keyframes waveMove{0%{transform:translateX(-50%)}100%{transform:translateX(0%)}}
+.s1-stars{position:absolute;inset:0;overflow:hidden;}
+.s1-star{position:absolute;background:white;border-radius:50%;animation:twinkle var(--d,3s) ease-in-out infinite;opacity:0;}
+@keyframes twinkle{0%,100%{opacity:0}50%{opacity:1}}
+.s1-moon{
+  position:absolute;top:8%;right:12%;width:70px;height:70px;
+  background:radial-gradient(circle at 40% 40%,#fffde0,#f4c430);
+  border-radius:50%;
+  box-shadow:0 0 40px rgba(255,240,100,.5);
+  animation:moonGlow 4s ease-in-out infinite alternate;
+}
+@keyframes moonGlow{0%{box-shadow:0 0 30px rgba(255,240,100,.4)}100%{box-shadow:0 0 70px rgba(255,240,100,.8)}}
+.s1-palm{
+  position:absolute;bottom:28%;
+  font-size:clamp(60px,12vw,100px);
+  animation:sway 4s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 20px rgba(0,200,100,.3));
+  transform-origin:bottom center;
+}
+@keyframes sway{0%{transform:rotate(-5deg)}100%{transform:rotate(5deg)}}
+.date-badge{
+  background:rgba(255,215,0,.15);border:2px solid var(--gold);
+  border-radius:12px;padding:10px 24px;margin-bottom:20px;
+  font-family:'Oswald',sans-serif;font-size:clamp(.9rem,2.5vw,1.1rem);
+  color:var(--gold);letter-spacing:3px;text-transform:uppercase;
+  backdrop-filter:blur(10px);
+}
+.slide-heading{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:clamp(2rem,7vw,4rem);color:white;text-align:center;
+  line-height:1.2;text-shadow:0 2px 20px rgba(0,0,0,.8);
+  margin-bottom:12px;
+}
+.slide-body{
+  font-family:'Lora',serif;font-size:clamp(.9rem,2.5vw,1.15rem);
+  color:rgba(255,255,255,.8);text-align:center;line-height:1.7;
+  max-width:600px;
+}
+.s1-village{
+  font-family:'Dancing Script',cursive;font-size:clamp(2.5rem,8vw,5rem);
+  color:var(--gold);text-shadow:0 0 30px rgba(255,215,0,.6);
+  margin-bottom:8px;
+}
+.baby-emoji{font-size:clamp(3rem,8vw,5rem);margin-bottom:10px;animation:babyBounce 2s ease-in-out infinite;}
+@keyframes babyBounce{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+
+/* ===== SLIDE 2 – SANDY LANES ===== */
+#s2{background:linear-gradient(180deg,#87CEEB 0%,#e8d5b0 60%,#c4a46b 100%);}
+.sand-ground{position:absolute;bottom:0;left:0;right:0;height:30%;background:linear-gradient(180deg,#d4a853,#c49040);}
+.sand-particles{position:absolute;inset:0;overflow:hidden;}
+.grain{position:absolute;width:3px;height:3px;border-radius:50%;background:rgba(255,200,100,.6);animation:floatGrain var(--gd,5s) ease-in-out infinite;}
+@keyframes floatGrain{0%,100%{transform:translate(0,0)}50%{transform:translate(var(--gx,10px),var(--gy,-15px))}}
+.sun{
+  position:absolute;top:6%;left:10%;width:80px;height:80px;
+  background:radial-gradient(circle,#FFE500,#FFA500);
+  border-radius:50%;box-shadow:0 0 50px rgba(255,200,0,.7);
+  animation:sunRays 3s ease-in-out infinite;
+}
+@keyframes sunRays{0%,100%{box-shadow:0 0 50px rgba(255,200,0,.7)}50%{box-shadow:0 0 100px rgba(255,200,0,1)}}
+.s2-heading{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,6vw,3.5rem);color:#3d2010;text-align:center;line-height:1.3;}
+.s2-body{font-family:'Lora',serif;font-size:clamp(.9rem,2.5vw,1.1rem);color:#4a3020;text-align:center;line-height:1.7;max-width:560px;font-style:italic;}
+.footprints{position:absolute;bottom:22%;left:50%;transform:translateX(-50%);font-size:2rem;animation:walkPrint 6s linear infinite;}
+@keyframes walkPrint{0%{transform:translateX(-200px) translateX(-50%)}100%{transform:translateX(200px) translateX(-50%)}}
+.s2-icons{font-size:clamp(2rem,6vw,3.5rem);margin-top:10px;animation:float2 3s ease-in-out infinite;}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.cloud{position:absolute;font-size:clamp(40px,8vw,70px);animation:driftCloud var(--cd,15s) linear infinite;opacity:.8;}
+@keyframes driftCloud{0%{transform:translateX(-120px)}100%{transform:translateX(calc(100vw + 120px))}}
+
+/* ===== SLIDE 3 – MAN UNITED ===== */
+#s3{background:linear-gradient(160deg,#0a0a0a 0%,#1a0000 50%,#0a0a0a 100%);}
+.stadium-bg{position:absolute;inset:0;overflow:hidden;}
+.stadium-light{position:absolute;top:-20px;width:2px;height:100%;background:linear-gradient(180deg,rgba(255,229,0,.7) 0%,transparent 70%);transform-origin:top center;animation:stLight var(--sld,4s) ease-in-out infinite alternate;}
+@keyframes stLight{0%{transform:rotate(var(--sla,-20deg));opacity:.2}100%{transform:rotate(var(--slb,20deg));opacity:.8}}
+.mu-logo-big{font-size:clamp(5rem,15vw,10rem);animation:badgeSpin 8s ease-in-out infinite;filter:drop-shadow(0 0 30px rgba(218,41,28,.8));}
+@keyframes badgeSpin{0%,100%{transform:rotate(-3deg) scale(1)}50%{transform:rotate(3deg) scale(1.05)}}
+.s3-heading{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(2rem,7vw,4rem);color:var(--red);text-transform:uppercase;letter-spacing:4px;text-shadow:0 0 40px rgba(218,41,28,.9);}
+.s3-sub{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1rem,3vw,1.4rem);color:rgba(255,255,255,.8);text-align:center;max-width:560px;line-height:1.7;margin-top:8px;}
+.chant{font-family:'Oswald',sans-serif;font-size:clamp(1rem,3vw,1.3rem);color:var(--gold);letter-spacing:3px;margin-top:14px;animation:chantPulse 2s ease-in-out infinite;}
+@keyframes chantPulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.trophy-row{font-size:clamp(2rem,5vw,3rem);margin-top:10px;animation:trophyFloat 2.5s ease-in-out infinite;}
+@keyframes trophyFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+
+/* ===== SLIDE 4 – TURNING 20 ===== */
+#s4{
+  background:linear-gradient(145deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);
+}
+.s4-particles{position:absolute;inset:0;overflow:hidden;}
+.zz{position:absolute;font-family:'Oswald',sans-serif;font-size:clamp(1.5rem,4vw,2.5rem);color:rgba(100,180,255,.4);animation:floatZz var(--zd,4s) ease-in-out infinite;}
+@keyframes floatZz{0%{transform:translate(0,0) rotate(0deg);opacity:0}30%{opacity:.6}100%{transform:translate(var(--zx,30px),var(--zy,-80px)) rotate(20deg);opacity:0}}
+.number-20{
+  font-family:'Playfair Display',serif;font-weight:900;
+  font-size:clamp(5rem,20vw,13rem);
+  background:linear-gradient(135deg,#FFD700,#FF8C00,#FFD700);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 0 30px rgba(255,165,0,.5));
+  line-height:1;animation:scaleNumber 3s ease-in-out infinite alternate;
+}
+@keyframes scaleNumber{0%{filter:drop-shadow(0 0 20px rgba(255,165,0,.4))}100%{filter:drop-shadow(0 0 60px rgba(255,165,0,.8))}}
+.s4-heading{font-family:'Dancing Script',cursive;font-size:clamp(2rem,7vw,4rem);color:white;text-align:center;margin-bottom:8px;}
+.s4-body{font-family:'Lora',serif;font-size:clamp(.9rem,2.5vw,1.1rem);color:rgba(255,255,255,.8);text-align:center;line-height:1.7;max-width:580px;}
+.quote-box{
+  background:rgba(255,255,255,.05);border-left:4px solid var(--gold);
+  padding:12px 20px;border-radius:0 10px 10px 0;margin-top:14px;
+  font-style:italic;color:var(--gold);font-family:'Playfair Display',serif;
+  font-size:clamp(1rem,2.5vw,1.2rem);
+}
+.old-age-icons{font-size:clamp(1.8rem,5vw,2.8rem);margin-top:10px;animation:wiggle 2s ease-in-out infinite;}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+
+/* ===== SLIDE 5 – TRAVEL & MOVIES ===== */
+#s5{background:linear-gradient(135deg,#1a0533 0%,#2d1b69 40%,#0f3460 100%);}
+.s5-bg{position:absolute;inset:0;overflow:hidden;}
+.ticket{
+  position:absolute;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);
+  border-radius:8px;padding:6px 12px;
+  font-family:'Oswald',sans-serif;font-size:clamp(.6rem,1.5vw,.9rem);color:rgba(255,255,255,.3);
+  animation:floatTicket var(--td,6s) ease-in-out infinite alternate;
+}
+@keyframes floatTicket{0%{transform:translate(0,0) rotate(var(--tr,-5deg))}100%{transform:translate(var(--tx,15px),var(--ty,-20px)) rotate(var(--tr2,5deg))}}
+.globe{font-size:clamp(3rem,10vw,7rem);animation:spinGlobe 6s linear infinite;filter:drop-shadow(0 0 20px rgba(100,200,255,.5));}
+@keyframes spinGlobe{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+.s5-heading{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.8rem,6vw,3.5rem);color:white;text-align:center;}
+.s5-body{font-family:'Lora',serif;font-size:clamp(.9rem,2.5vw,1.1rem);color:rgba(255,255,255,.85);text-align:center;line-height:1.7;max-width:560px;margin-top:8px;}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;}
+.tag{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  border-radius:20px;padding:6px 16px;color:white;font-family:'Oswald',sans-serif;
+  font-size:clamp(.75rem,2vw,.9rem);letter-spacing:1px;
+  transition:all .3s;cursor:default;
+}
+.tag:hover{background:rgba(255,255,255,.2);}
+.heart-float{position:absolute;animation:floatHeart var(--hd,4s) linear infinite;opacity:0;font-size:clamp(1rem,3vw,2rem);}
+@keyframes floatHeart{0%{transform:translateY(0);opacity:.8}100%{transform:translateY(-80vh);opacity:0}}
+
+/* ===== SLIDE 6 – DUKRA MASS & SON ===== */
+#s6{background:linear-gradient(160deg,#0d1f0d 0%,#1a3a1a 50%,#0d1f0d 100%);}
+.s6-bg{position:absolute;inset:0;overflow:hidden;}
+.leaf{position:absolute;font-size:clamp(1rem,3vw,2rem);animation:floatLeaf var(--ld,6s) ease-in-out infinite alternate;opacity:.4;}
+@keyframes floatLeaf{0%{transform:translate(0,0) rotate(0deg)}100%{transform:translate(var(--lx,20px),var(--ly,-30px)) rotate(20deg)}}
+.s6-heading{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(1.8rem,6vw,3.5rem);color:#90ee90;text-align:center;text-shadow:0 0 30px rgba(100,255,100,.3);}
+.s6-body{font-family:'Lora',serif;font-size:clamp(.9rem,2.5vw,1.1rem);color:rgba(255,255,255,.85);text-align:center;line-height:1.7;max-width:560px;}
+.food-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(144,238,144,.3);
+  border-radius:16px;padding:16px 28px;margin-top:12px;text-align:center;
+  backdrop-filter:blur(8px);transition:transform .3s;
+}
+.food-card:hover{transform:scale(1.03);}
+.food-emoji{font-size:clamp(2rem,6vw,3.5rem);}
+.food-label{font-family:'Oswald',sans-serif;color:#90ee90;font-size:clamp(.9rem,2.5vw,1.1rem);letter-spacing:2px;margin-top:4px;}
+.son-badge{
+  background:linear-gradient(135deg,rgba(144,238,144,.15),rgba(0,100,0,.2));
+  border:2px solid rgba(144,238,144,.4);border-radius:20px;
+  padding:12px 24px;margin-top:12px;
+  font-family:'Dancing Script',cursive;font-size:clamp(1.2rem,4vw,1.8rem);color:#90ee90;
+  text-align:center;animation:sonGlow 3s ease-in-out infinite alternate;
+}
+@keyframes sonGlow{0%{box-shadow:0 0 20px rgba(100,255,100,.2)}100%{box-shadow:0 0 50px rgba(100,255,100,.5)}}
+.cards-row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+
+/* ===== CAKE CTA SECTION ===== */
+#cakeCTA{
+  position:fixed;inset:0;background:rgba(0,0,0,.95);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  z-index:600;backdrop-filter:blur(10px);
+}
+#cakeCTA.show{display:flex;}
+.cake-cta-text{font-family:'Dancing Script',cursive;font-size:clamp(2.5rem,8vw,5rem);color:var(--gold);text-align:center;margin-bottom:10px;}
+.cake-cta-sub{font-family:'Lora',serif;font-size:clamp(1rem,3vw,1.4rem);color:rgba(255,255,255,.7);text-align:center;margin-bottom:30px;}
+.cake-btn{
+  background:linear-gradient(135deg,var(--red),#ff4444);
+  color:white;font-family:'Oswald',sans-serif;font-size:1.2rem;letter-spacing:3px;
+  text-transform:uppercase;padding:16px 40px;border-radius:50px;cursor:pointer;
+  border:none;box-shadow:0 10px 40px rgba(218,41,28,.5);
+  animation:cakePulse 2s ease-in-out infinite;transition:transform .2s;
+}
+.cake-btn:hover{transform:scale(1.05);}
+@keyframes cakePulse{0%,100%{box-shadow:0 10px 40px rgba(218,41,28,.5)}50%{box-shadow:0 10px 70px rgba(218,41,28,.9)}}
+.cake-emoji-big{font-size:clamp(4rem,12vw,7rem);margin-bottom:16px;animation:cakeFloat 2s ease-in-out infinite;}
+@keyframes cakeFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-15px) rotate(3deg)}}
+
+/* Slide in/out animations */
+.slide-enter{animation:slideEnter .5s ease forwards;}
+.slide-exit{animation:slideExit .5s ease forwards;}
+@keyframes slideEnter{0%{opacity:0;transform:translateX(60px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes slideExit{0%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(-60px)}}
+.slide-enter-back{animation:slideEnterBack .5s ease forwards;}
+.slide-exit-back{animation:slideExitBack .5s ease forwards;}
+@keyframes slideEnterBack{0%{opacity:0;transform:translateX(-60px)}100%{opacity:1;transform:translateX(0)}}
+@keyframes slideExitBack{0%{opacity:1;transform:translateX(0)}100%{opacity:0;transform:translateX(60px)}}
+
+/* image placeholder */
+.img-placeholder{
+  width:min(180px,40vw);height:min(130px,25vh);
+  background:rgba(255,255,255,.08);border:2px dashed rgba(255,255,255,.2);
+  border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.4);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+  margin:10px 0;font-family:'Oswald',sans-serif;
+}
+</style>
+</head>
+<body>
+
+<a href="index.html" id="backBtn">← Back</a>
+<div id="counter">1 / 6</div>
+
+<div id="slider">
+
+  <!-- SLIDE 1 – BIRTH -->
+  <div class="slide active" id="s1">
+    <div class="s1-stars" id="s1Stars"></div>
+    <div class="s1-moon"></div>
+    <div class="s1-palm" style="left:5%;bottom:28%">🌴</div>
+    <div class="s1-palm" style="right:5%;bottom:28%;transform:scaleX(-1)">🌴</div>
+    <div class="s1-sea">
+      <div class="wave" style="--ws:8s;--wt:5px;opacity:.4;"></div>
+      <div class="wave" style="--ws:11s;--wt:20px;opacity:.3;"></div>
+      <div class="wave" style="--ws:6s;--wt:35px;opacity:.2;"></div>
+    </div>
+    <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;">
+      <div class="baby-emoji">👶</div>
+      <div class="date-badge">20th March, 2006</div>
+      <div class="s1-village">Benaulim</div>
+      <div class="slide-heading">A Boy Was Born</div>
+      <div class="slide-body">In the tiny village of Benaulim, Goa — where the sea breeze carried coconut whispers and the nights were lit by a million stars — a little boy arrived, ready to make the world louder.</div>
+      <div style="margin-top:14px;font-size:clamp(1.5rem,4vw,2rem);">🌊 🌴 ⭐ 🐚 🌊</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2 – SANDY LANES -->
+  <div class="slide" id="s2">
+    <div class="sand-particles" id="sandParticles"></div>
+    <div class="cloud" style="top:12%;--cd:18s;animation-delay:-5s;">☁️</div>
+    <div class="cloud" style="top:20%;--cd:22s;animation-delay:-12s;font-size:clamp(30px,5vw,50px)">☁️</div>
+    <div class="sun"></div>
+    <div class="sand-ground"></div>
+    <div class="footprints">👣</div>
+    <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;max-width:680px;margin:0 auto;">
+      <div class="s2-icons">🏖️</div>
+      <div class="s2-heading">Sandy Lanes &<br>Salty Breezes</div>
+      <div style="width:80%;height:2px;background:linear-gradient(90deg,transparent,#c49040,transparent);margin:12px auto;"></div>
+      <div class="s2-body">"He grew up in the sandy lanes and salty breeze of Benaulim, where every corner held a memory of his mischief."</div>
+      <div style="margin-top:14px;font-size:clamp(1.2rem,3.5vw,1.8rem);color:#5a3010;font-family:'Oswald',sans-serif;letter-spacing:2px;">🌊 Childhood Days 🏄</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3 – MAN UNITED -->
+  <div class="slide" id="s3">
+    <div class="stadium-bg" id="s3Lights"></div>
+    <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;">
+      <div class="mu-logo-big">🔴</div>
+      <div class="s3-heading">Manchester United</div>
+      <div class="s3-sub">"His loyalty was unquestionable. Not to chores, not to early mornings… but to Manchester United. Wins felt like personal victories, losses like heartbreaks."</div>
+      <div class="chant">⚽ Glory Glory Man United ⚽</div>
+      <div class="trophy-row">🏆 🔴 🏆 🔴 🏆</div>
+    </div>
+    <!-- Floating chevrons -->
+    <div style="position:absolute;bottom:15%;left:5%;font-size:3rem;opacity:.15;animation:floatU 5s ease-in-out infinite alternate;">⚽</div>
+    <div style="position:absolute;top:15%;right:5%;font-size:2.5rem;opacity:.15;animation:floatU 4s ease-in-out infinite alternate;">🔴</div>
+    @keyframes floatU{0%{transform:translateY(0)}100%{transform:translateY(-20px)}}
+  </div>
+
+  <!-- SLIDE 4 – TURNING 20 -->
+  <div class="slide" id="s4">
+    <div class="s4-particles" id="s4Particles"></div>
+    <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;max-width:650px;margin:0 auto;">
+      <div class="s4-heading">Stepping Into His 20s</div>
+      <div class="number-20">20</div>
+      <div class="old-age-icons">🦴 😴 💤 🛌</div>
+      <div class="s4-body">The same boy who once ran endlessly now complains that his legs hurt after a short walk. His body creaks, his energy negotiates, and suddenly sleep feels more valuable than late nights.</div>
+      <div class="quote-box">"Zanto munis" 🧓</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5 – TRAVEL & MOVIES -->
+  <div class="slide" id="s5">
+    <div class="s5-bg" id="s5Bg"></div>
+    <div id="s5Hearts"></div>
+    <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;max-width:640px;margin:0 auto;">
+      <div class="globe">🌍</div>
+      <div class="s5-heading">The Adventurer &<br>Hopeless Romantic</div>
+      <div class="s5-body">He loves exploring the world and getting completely lost in gulu gulu (rom-com) movies. And of course — talking to Patu is basically a hobby at this point. 💬</div>
+      <div class="tag-row">
+        <div class="tag">✈️ Travel</div>
+        <div class="tag">🎬 Gulu Gulu Movies</div>
+        <div class="tag">💬 Talking to Patu</div>
+        <div class="tag">❤️ Romance</div>
+        <div class="tag">🗺️ Adventure</div>
+      </div>
+    </div>
+    <!-- Ticket backgrounds -->
+    <div class="ticket" style="top:10%;left:5%;--td:5s;--tx:20px;--ty:-15px;--tr:-8deg;--tr2:4deg">✈ BOARDING PASS</div>
+    <div class="ticket" style="bottom:18%;right:5%;--td:7s;--tx:-15px;--ty:-25px;--tr:6deg;--tr2:-4deg">🎬 VIP TICKET</div>
+  </div>
+
+  <!-- SLIDE 6 – DUKRA MASS & SON -->
+  <div class="slide" id="s6">
+    <div class="s6-bg" id="s6Bg"></div>
+    <div style="position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 20px;max-width:640px;margin:0 auto;">
+      <div class="s6-heading">The Gourmet & The Dad</div>
+      <div class="s6-body" style="margin:8px 0 12px;">This man has taste — and we're not just talking about food. He has a legendary love for <strong style="color:#90ee90;">Dukra Mass</strong> (yes, pork!) and a son named Nigumon Furtado who keeps him young and proud. 🫀</div>
+      <div class="cards-row">
+        <div class="food-card">
+          <div class="food-emoji">🐷🍖</div>
+          <div class="food-label">Dukra Mass</div>
+          <div style="font-size:.8rem;color:rgba(255,255,255,.5);margin-top:4px;font-family:'Lora',serif;font-style:italic;">A true Goan classic</div>
+        </div>
+        <div class="food-card">
+          <div class="food-emoji">👦</div>
+          <div class="food-label">Nigumon Furtado</div>
+          <div style="font-size:.8rem;color:rgba(255,255,255,.5);margin-top:4px;font-family:'Lora',serif;font-style:italic;">His pride & joy</div>
+        </div>
+      </div>
+      <div class="son-badge">🌿 Father, Foodie & Legend 🌿</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- NAV -->
+<div id="nav">
+  <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">← PREV</button>
+  <div class="dots" id="dots"></div>
+  <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">NEXT →</button>
+</div>
+
+<!-- CAKE CTA -->
+<div id="cakeCTA">
+  <div class="cake-emoji-big">🎂</div>
+  <div class="cake-cta-text">That's the story of Anthony!</div>
+  <div class="cake-cta-sub">Now let's celebrate the right way...</div>
+  <button class="cake-btn" onclick="window.location.href='cake.html'">🎂 Let's Cut The Cake! 🎂</button>
+</div>
+
+<script>
+const totalSlides = 6;
+let current = 0;
+let transitioning = false;
+
+// Build dots
+const dotsEl = document.getElementById('dots');
+for(let i=0;i<totalSlides;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function updateDots(){
+  document.querySelectorAll('.dot').forEach((d,i)=>{
+    d.classList.toggle('active',i===current);
+  });
+}
+
+function changeSlide(dir){
+  if(transitioning) return;
+  const next = current + dir;
+  if(next < 0 || next >= totalSlides) return;
+  goTo(next, dir);
+}
+
+function goTo(next, dir){
+  if(transitioning || next===current) return;
+  const direction = dir !== undefined ? dir : (next > current ? 1 : -1);
+  transitioning = true;
+
+  const slides = document.querySelectorAll('.slide');
+  const cur = slides[current];
+  const nxt = slides[next];
+
+  cur.classList.add(direction > 0 ? 'slide-exit' : 'slide-exit-back');
+  nxt.classList.add(direction > 0 ? 'slide-enter' : 'slide-enter-back');
+  nxt.classList.add('active');
+
+  setTimeout(()=>{
+    cur.classList.remove('active','slide-exit','slide-exit-back');
+    nxt.classList.remove('slide-enter','slide-enter-back');
+    current = next;
+    transitioning = false;
+    updateDots();
+    document.getElementById('counter').textContent = `${current+1} / ${totalSlides}`;
+    document.getElementById('prevBtn').style.opacity = current===0?'0.3':'1';
+    document.getElementById('nextBtn').textContent = current===totalSlides-1?'🎂 Cake!':'NEXT →';
+    document.getElementById('nextBtn').className = current===totalSlides-1?'nav-btn gold':'nav-btn';
+    if(current===totalSlides-1){
+      document.getElementById('nextBtn').onclick = ()=>{document.getElementById('cakeCTA').classList.add('show');};
+    } else {
+      document.getElementById('nextBtn').onclick = ()=>changeSlide(1);
+    }
+    initSlide(current);
+  },500);
+}
+
+// Touch swipe
+let touchStartX = 0;
+document.addEventListener('touchstart',e=>{touchStartX=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-touchStartX;
+  if(Math.abs(dx)>50) changeSlide(dx<0?1:-1);
+});
+// Keyboard
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') changeSlide(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') changeSlide(-1);
+});
+
+document.getElementById('prevBtn').style.opacity='0.3';
+
+// ===== SLIDE INITS =====
+function initSlide(idx){
+  if(idx===0) initS1();
+  if(idx===1) initS2();
+  if(idx===2) initS3();
+  if(idx===3) initS4();
+  if(idx===4) initS5();
+}
+
+function initS1(){
+  const c=document.getElementById('s1Stars');
+  if(c.children.length) return;
+  for(let i=0;i<60;i++){
+    const s=document.createElement('div');
+    s.className='s1-star';
+    s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*60}%;--d:${1.5+Math.random()*3}s;animation-delay:${Math.random()*4}s;width:${1+Math.random()*3}px;height:${1+Math.random()*3}px;`;
+    c.appendChild(s);
+  }
+}
+function initS2(){
+  const c=document.getElementById('sandParticles');
+  if(c.children.length) return;
+  for(let i=0;i<40;i++){
+    const g=document.createElement('div');g.className='grain';
+    g.style.cssText=`left:${Math.random()*100}%;top:${60+Math.random()*35}%;--gd:${3+Math.random()*5}s;--gx:${(Math.random()-.5)*30}px;--gy:${(Math.random()-.5)*20}px;animation-delay:${Math.random()*4}s;`;
+    c.appendChild(g);
+  }
+}
+function initS3(){
+  const c=document.getElementById('s3Lights');
+  if(c.children.length) return;
+  [8,20,33,47,60,73,86].forEach((p,i)=>{
+    const l=document.createElement('div');l.className='stadium-light';
+    const isL=i%2===0;
+    l.style.cssText=`left:${p}%;--sld:${3+Math.random()*3}s;--sla:${isL?-20:5}deg;--slb:${isL?5:25}deg;animation-delay:${i*.4}s;`;
+    c.appendChild(l);
+  });
+}
+function initS4(){
+  const c=document.getElementById('s4Particles');
+  if(c.children.length) return;
+  const zzArr=['💤','Zzz','😴','💤'];
+  const positions=[{top:'15%',left:'5%'},{top:'20%',right:'5%'},{bottom:'25%',left:'8%'},{bottom:'20%',right:'8%'}];
+  positions.forEach((pos,i)=>{
+    const z=document.createElement('div');z.className='zz';
+    z.textContent=zzArr[i];
+    let css=`--zd:${3+Math.random()*3}s;--zx:${(Math.random()-.5)*40}px;--zy:${-60-Math.random()*40}px;animation-delay:${i*1.2}s;`;
+    Object.entries(pos).forEach(([k,v])=>css+=`${k}:${v};`);
+    z.style.cssText=css;
+    c.appendChild(z);
+  });
+}
+function initS5(){
+  const c=document.getElementById('s5Hearts');
+  if(c.children.length) return;
+  const hearts=['❤️','💕','💖','💗'];
+  for(let i=0;i<12;i++){
+    const h=document.createElement('div');h.className='heart-float';
+    h.textContent=hearts[i%4];
+    h.style.cssText=`left:${Math.random()*90}%;bottom:0;--hd:${4+Math.random()*5}s;animation-delay:${Math.random()*6}s;`;
+    c.appendChild(h);
+  }
+  const bg=document.getElementById('s5Bg');
+  if(bg.children.length) return;
+  ['✈️','🗺️','🌏','📸','🎬'].forEach((em,i)=>{
+    const t=document.createElement('div');
+    t.style.cssText=`position:absolute;font-size:clamp(2rem,5vw,3.5rem);opacity:0.06;top:${10+i*15}%;left:${(i%2===0?5:75)}%;animation:twinkle ${3+i}s ease-in-out infinite;animation-delay:${i*.5}s;`;
+    t.textContent=em;
+    bg.appendChild(t);
+  });
+}
+
+// Init slide 1 on load
+initS1();
+
+// Glitter canvas for story page
+const canvas=document.createElement('canvas');
+canvas.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:1000;';
+document.body.appendChild(canvas);
+const ctx2=canvas.getContext('2d');
+canvas.width=innerWidth;canvas.height=innerHeight;
+window.addEventListener('resize',()=>{canvas.width=innerWidth;canvas.height=innerHeight;});
+let pts=[];
+function spawnG(x,y,n=6){
+  const cs=['#FFD700','#DA291C','#FFE500','#fff','#90ee90'];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,sp=Math.random()*4+1;
+    pts.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2,alpha:1,size:Math.random()*4+1,color:cs[Math.floor(Math.random()*cs.length)],rot:Math.random()*Math.PI*2,rotSpeed:(Math.random()-.5)*.2,gravity:.1});
+  }
+}
+function animG(){
+  ctx2.clearRect(0,0,canvas.width,canvas.height);
+  pts=pts.filter(p=>p.alpha>.02);
+  for(const p of pts){p.x+=p.vx;p.y+=p.vy;p.vy+=p.gravity;p.alpha-=.018;p.rot+=p.rotSpeed;ctx2.save();ctx2.globalAlpha=p.alpha;ctx2.fillStyle=p.color;ctx2.shadowColor=p.color;ctx2.shadowBlur=4;ctx2.save();ctx2.translate(p.x,p.y);ctx2.rotate(p.rot);ctx2.fillRect(-p.size/2,-p.size/4,p.size,p.size/2);ctx2.restore();ctx2.restore();}
+  requestAnimationFrame(animG);
+}animG();
+
+// Sprinkle glitter on slide transitions
+document.addEventListener('click',e=>{
+  if(e.target.closest('.nav-btn')||e.target.closest('.dot')) spawnG(e.clientX,e.clientY,15);
+});
+
+// Ambient on cake CTA
+setInterval(()=>{
+  if(document.getElementById('cakeCTA').classList.contains('show')){
+    spawnG(Math.random()*innerWidth,Math.random()*innerHeight*.5,4);
+  }
+},150);
+</script>
+</body>
+</html>
